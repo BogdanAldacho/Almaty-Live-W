@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Алматы Live</title>
+<style>
+<script type="module">
+  import * as webllm from "https://esm.run/@mlc-ai/web-llm";
+  window.webllm = webllm; // Делаем доступным глобально
+</script>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f0;color:#1a1a1a}
+.w{max-width:1100px;margin:0 auto;padding:14px}
+.topbar{display:flex;align-items:center;justify-content:space-between;background:#fff;border:1px solid #e5e5e0;border-radius:12px;padding:12px 20px;margin-bottom:12px}
+.logo{font-size:20px;font-weight:600;color:#1a1a1a}.logo em{font-style:normal;color:#1D9E75}
+.tr{display:flex;align-items:center;gap:16px;font-size:13px;color:#666}
+.clk{font-weight:600;color:#1a1a1a;font-variant-numeric:tabular-nums}
+.ld{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e24b4a;margin-right:4px;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.tabs{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap}
+.tab{padding:8px 16px;border-radius:8px;border:1px solid #e0e0d8;background:#fff;color:#555;font-size:13px;cursor:pointer;transition:all .15s}
+.tab.on{background:#1D9E75;color:#fff;border-color:#1D9E75;font-weight:600}
+.tab:hover:not(.on){background:#f0f0ea}
+.tab-kausar{border-color:#1D9E75!important;color:#085041!important;font-weight:600!important}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border:1px solid #e5e5e0;border-radius:12px;padding:15px;margin-bottom:0}
+.ct{font-size:11px;font-weight:600;color:#888;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ni{padding:9px 0;border-bottom:1px solid #f0f0ea;cursor:pointer}
+.ni:last-child{border-bottom:none}
+.ni:hover .nh{color:#1D9E75}
+.nh{font-size:13px;color:#1a1a1a;line-height:1.45;margin-bottom:3px}
+.nm{font-size:11px;color:#888}
+.bdg{display:inline-block;padding:1px 7px;border-radius:6px;font-size:11px;font-weight:600;margin-right:4px}
+.br{background:#FCEBEB;color:#A32D2D}.ba{background:#FAEEDA;color:#854F0B}
+.bg{background:#EAF3DE;color:#3B6D11}.bb{background:#E6F1FB;color:#185FA5}
+.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.dr{background:#e24b4a}.da{background:#ef9f27}.dg{background:#639922}
+.ri{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid #f0f0ea}
+.ri:last-child{border-bottom:none}
+.rn{font-size:13px;font-weight:600;color:#1a1a1a}.rd{font-size:12px;color:#666}
+.sbtn{padding:6px 12px;border:1px solid #ddd;border-radius:7px;font-size:12px;color:#555;background:#f5f5f0;cursor:pointer;margin-top:9px;margin-right:6px}
+.sbtn:hover{color:#1D9E75;border-color:#1D9E75}
+.curr{background:#f5f5f0;border-radius:8px;padding:9px 14px}
+.cn{font-size:11px;color:#888}.cv{font-size:16px;font-weight:600;color:#1a1a1a}
+
+/* Каусар */
+.kp{border:2px solid #1D9E75;border-radius:14px;overflow:hidden}
+.kh{background:#1D9E75;padding:15px 20px;display:flex;align-items:center;gap:14px}
+.kav{width:46px;height:46px;border-radius:50%;background:#085041;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#9FE1CB;flex-shrink:0}
+.kn{font-size:17px;font-weight:700;color:#E1F5EE}
+.ks{font-size:12px;color:#5DCAA5;margin-top:2px}
+.kst{display:flex;align-items:center;gap:5px;font-size:11px;color:#9FE1CB;margin-top:3px}
+.ca{padding:16px;min-height:360px;max-height:460px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;background:#fff}
+.mw{display:flex;align-items:flex-end;gap:8px}
+.mw.bot{align-self:flex-start}.mw.usr{align-self:flex-end;flex-direction:row-reverse}
+.mav{width:28px;height:28px;border-radius:50%;background:#e1f5ee;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#085041;flex-shrink:0}
+.msg{max-width:80%;padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.55;white-space:pre-wrap}
+.msg.bot{background:#f5f5f0;color:#1a1a1a;border-radius:4px 12px 12px 12px}
+.msg.usr{background:#1D9E75;color:#fff;border-radius:12px 4px 12px 12px}
+.typing{display:flex;gap:5px;align-items:center;padding:10px 14px;background:#f5f5f0;border-radius:4px 12px 12px 12px}
+.typing span{width:8px;height:8px;border-radius:50%;background:#9FE1CB;animation:bo .9s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes bo{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.qrow{display:flex;flex-wrap:wrap;gap:7px;padding:0 16px 14px;background:#fff}
+.qb{padding:6px 12px;border:1px solid #5DCAA5;border-radius:8px;font-size:12px;color:#085041;background:#E1F5EE;cursor:pointer;font-weight:500}
+.qb:hover{background:#9FE1CB}
+.cir{display:flex;gap:9px;padding:12px 16px;border-top:1px solid #f0f0ea;background:#fff}
+.ci{flex:1;padding:10px 14px;border:1px solid #ddd;border-radius:8px;font-size:13px;background:#f5f5f0;color:#1a1a1a;outline:none}
+.ci:focus{border-color:#1D9E75;background:#fff}
+.csb{padding:10px 18px;background:#1D9E75;color:#fff;border:none;border-radius:8px;font-size:13px;cursor:pointer;font-weight:600}
+.csb:hover{background:#0F6E56}
+.csb:disabled{background:#ddd;color:#999;cursor:not-allowed}
+@media(max-width:700px){.g2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="w">
+
+<div class="topbar">
+  <div class="logo">Алматы <em>Live</em></div>
+  <div class="tr">
+    <span><span class="ld"></span>live</span>
+    <span class="clk" id="clk"></span>
+    <span id="dlbl"></span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button class="tab on" onclick="sw('news',this)">Новости</button>
+  <button class="tab" onclick="sw('roads',this)">Пробки</button>
+  <button class="tab" onclick="sw('weather',this)">Погода</button>
+  <button class="tab tab-kausar" onclick="sw('kausar',this)">✦ Каусар — AI</button>
+</div>
+
+<!-- НОВОСТИ -->
+<div id="panel-news" class="panel on">
+  <div class="g2">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card">
+        <div class="ct">Tengrinews — Алматы</div>
+        <div class="ni" onclick="open('https://tengrinews.kz/tag/%D0%B0%D0%BB%D0%BC%D0%B0%D1%82%D1%8B/')"><div class="nh"><span class="bdg ba">Дороги</span>360 улиц отремонтируют в 2026 году, 17 магистральных</div><div class="nm">tengrinews.kz · 30 марта</div></div>
+        <div class="ni" onclick="open('https://tengrinews.kz/tag/%D0%B0%D0%BB%D0%BC%D0%B0%D1%82%D1%8B/')"><div class="nh"><span class="bdg br">ЧП</span>Пожар в центре — очевидцы помогли девушке</div><div class="nm">tengrinews.kz · 29 марта</div></div>
+        <div class="ni" onclick="open('https://tengrinews.kz/tag/%D0%B0%D0%BB%D0%BC%D0%B0%D1%82%D1%8B/')"><div class="nh"><span class="bdg bb">Транспорт</span>Два маршрута автобусов изменят схему движения</div><div class="nm">tengrinews.kz · 1 апреля</div></div>
+        <div class="ni" onclick="open('https://tengrinews.kz/tag/%D0%B0%D0%BB%D0%BC%D0%B0%D1%82%D1%8B/')"><div class="nh"><span class="bdg bg">Природа</span>Медведи вышли из спячки в заповеднике</div><div class="nm">tengrinews.kz · 29 марта</div></div>
+        <button class="sbtn" onclick="open('https://tengrinews.kz/tag/%D0%B0%D0%BB%D0%BC%D0%B0%D1%82%D1%8B/')">Tengrinews →</button>
+        <button class="sbtn" onclick="open('https://www.inform.kz/tag/almaty_t92')">Inform.kz →</button>
+      </div>
+      <div class="card">
+        <div class="ct">Курсы валют · обменники Алматы</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <div class="curr"><div class="cn">USD</div><div class="cv">482 ₸</div></div>
+          <div class="curr"><div class="cn">EUR</div><div class="cv">555 ₸</div></div>
+          <div class="curr"><div class="cn">RUB</div><div class="cv">5.92 ₸</div></div>
+          <div class="curr"><div class="cn">CNY</div><div class="cv">66 ₸</div></div>
+        </div>
+        <button class="sbtn" onclick="open('https://nationalbank.kz/')">Нацбанк →</button>
+        <button class="sbtn" onclick="open('https://mig.kz/')">Обменники →</button>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card">
+        <div class="ct">Казахстан — сегодня</div>
+        <div class="ni" onclick="open('https://www.zakon.kz/')"><div class="nh">Казахстан и Перу договорились об экстрадиции</div><div class="nm">zakon.kz · сегодня</div></div>
+        <div class="ni" onclick="open('https://www.zakon.kz/')"><div class="nh">Новые законы в связи с новой Конституцией</div><div class="nm">zakon.kz · 1 апреля</div></div>
+        <div class="ni" onclick="open('https://www.nur.kz/')"><div class="nh">Штормовое предупреждение: туман и гроза в регионах</div><div class="nm">nur.kz · 2 апреля</div></div>
+        <div class="ni" onclick="open('https://kapital.kz/')"><div class="nh">Токаев пригласил наследного принца Саудовской Аравии</div><div class="nm">kapital.kz · 2 апреля</div></div>
+        <button class="sbtn" onclick="open('https://www.zakon.kz/')">Zakon.kz →</button>
+        <button class="sbtn" onclick="open('https://www.nur.kz/')">Nur.kz →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ПРОБКИ -->
+<div id="panel-roads" class="panel">
+  <div class="g2">
+    <div class="card">
+      <div class="ct">Карта пробок — Яндекс (live)</div>
+      <iframe src="https://yandex.kz/map-widget/v1/?ll=76.8512%2C43.222&z=12&l=trf&lang=ru_RU" width="100%" height="320" frameborder="0" style="border-radius:8px;display:block;border:1px solid #e5e5e0"></iframe>
+      <button class="sbtn" onclick="open('https://yandex.kz/maps/162/almaty/?l=trf')">Яндекс пробки →</button>
+      <button class="sbtn" onclick="open('https://2gis.kz/almaty?traffic=1')">2GIS →</button>
+      <button class="sbtn" onclick="open('https://tengrinews.kz/autonews/')">Tengri Auto →</button>
+    </div>
+    <div class="card">
+      <div class="ct">Магистрали сейчас</div>
+      <div class="ri"><div class="dot dr"></div><div><div class="rn">пр. Аль-Фараби (центр)</div><div class="rd">Затор у Назарбаева, ~20 мин</div></div></div>
+      <div class="ri"><div class="dot dr"></div><div><div class="rn">пр. Абая (Гоголя–Достык)</div><div class="rd">Плотный поток, ~15 мин</div></div></div>
+      <div class="ri"><div class="dot da"></div><div><div class="rn">ул. Толе Би</div><div class="rd">Замедление у Байзакова, ~8 мин</div></div></div>
+      <div class="ri"><div class="dot da"></div><div><div class="rn">ул. Сейфуллина</div><div class="rd">Ремонт, сужение до 1 полосы</div></div></div>
+      <div class="ri"><div class="dot dg"></div><div><div class="rn">пр. Достык (юг)</div><div class="rd">Свободно</div></div></div>
+      <div class="ri"><div class="dot dg"></div><div><div class="rn">БАКАД</div><div class="rd">Движение в норме</div></div></div>
+      <div style="margin-top:10px;font-size:11px;color:#999">Ремонт: ул. Жарокова (Ходжанова–Дунаевского) до 5 апреля</div>
+    </div>
+  </div>
+</div>
+
+<!-- ПОГОДА -->
+<div id="panel-weather" class="panel">
+  <div class="g2">
+    <div class="card">
+      <div class="ct">Яндекс Погода (live)</div>
+      <iframe src="https://yandex.kz/weather/213" width="100%" height="380" frameborder="0" style="border-radius:8px;display:block;border:1px solid #e5e5e0"></iframe>
+      <button class="sbtn" onclick="open('https://yandex.kz/pogoda/almaty')">Подробнее →</button>
+      <button class="sbtn" onclick="open('https://meteoinfo.kz/')">Казгидромет →</button>
+    </div>
+    <div class="card">
+      <div class="ct">Сейчас · Алматы</div>
+      <div style="font-size:42px;font-weight:700;color:#1a1a1a;margin-bottom:5px">+20°C</div>
+      <div style="font-size:14px;color:#666;margin-bottom:16px">Преимущественно ясно · ощущается +18°</div>
+      <div class="ri"><div class="dot dg"></div><div><div class="rn">Медеу / Шымбулак</div><div class="rd">Открыт. Снег на вершинах.</div></div></div>
+      <div class="ri"><div class="dot dg"></div><div><div class="rn">БАО перевал</div><div class="rd">Открыт. Дорога сухая.</div></div></div>
+      <div class="ri"><div class="dot da"></div><div><div class="rn">Качество воздуха AQI</div><div class="rd">56 — умеренно</div></div></div>
+      <button class="sbtn" onclick="open('https://www.iqair.com/kz/almaty')">IQAir →</button>
+      <button class="sbtn" onclick="open('https://pogoda.kz/city/almaty')">Погода.kz →</button>
+    </div>
+  </div>
+</div>
+
+<!-- КАУСАР -->
+<div id="panel-kausar" class="panel">
+  <div class="kp">
+    <div class="kh">
+      <div class="kav">КА</div>
+      <div>
+        <div class="kn">Каусар</div>
+        <div class="ks">Виртуальный помощник · Алматы Live</div>
+        <div class="kst"><span class="ld" style="background:#9FE1CB"></span>онлайн · работает на Claude AI</div>
+      </div>
+    </div>
+    <div class="ca" id="chat"></div>
+    <div class="qrow" id="qrow">
+      <button class="qb" onclick="qa('Что нового в Алматы сегодня?')">Новости сегодня</button>
+      <button class="qb" onclick="qa('Какая ситуация на дорогах Алматы?')">Пробки</button>
+      <button class="qb" onclick="qa('Какая погода в Алматы?')">Погода</button>
+      <button class="qb" onclick="qa('Расскажи о районах Алматы')">Районы</button>
+      <button class="qb" onclick="qa('Что посмотреть туристу в Алматы?')">Куда сходить</button>
+      <button class="qb" onclick="qa('Где вкусно поесть в Алматы?')">Где поесть</button>
+      <button class="qb" onclick="qa('Какие достопримечательности есть в Алматы?')">Достопримечательности</button>
+    </div>
+    <div class="cir">
+      <input class="ci" id="inp" type="text" placeholder="Напиши Каусару..." onkeydown="if(event.key==='Enter')send()">
+      <button class="csb" id="sb" onclick="send()">Отправить</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+// --- Настройки часов и вкладок ---
+const dayN=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+const monN=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+function tick(){
+  const a=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Almaty'}));
+  document.getElementById('clk').textContent=a.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  document.getElementById('dlbl').textContent=dayN[a.getDay()]+', '+a.getDate()+' '+monN[a.getMonth()]+' '+a.getFullYear();
+}
+tick(); setInterval(tick,1000);
+
+function sw(n,b){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('panel-'+n).classList.add('on');
+  b.classList.add('on');
+  if(n==='kausar'&&document.getElementById('chat').children.length===0) initChat();
+}
+
+// --- Настройки Каусар ---
+const hfToken = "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"; // Твой бесплатный токен от Hugging Face
+const modelUrl = "https://api-inference.huggingface.co/models/mistralai/Mistral-7B-Instruct-v0.3"; 
+
+let hist = [];
+
+function initChat(){
+  addBot('Сәлем! Я Каусар, помощница Алматы Live. Работаю через облако, так что отвечу быстро. Что подсказать?');
+}
+
+async function ask(txt) {
+  const sb = document.getElementById('sb');
+  hist.push({ role: 'user', content: txt });
+  sb.disabled = true;
+  showDots();
+
+  // Формируем промпт для модели (инструкция + история)
+  const systemText = `Ты — Каусар, AI-ассистент "Алматы Live". Ты дружелюбная алматинка. 
+  Сегодня 3 апреля 2026, +20°C. Отвечай кратко на языке пользователя.`;
+  
+  // Собираем всё в одну строку для "тупых" моделей или в массив для умных
+  const prompt = `<s>[INST] ${systemText} \nИстория: ${JSON.stringify(hist.slice(-3))} \nВопрос: ${txt} [/INST]`;
+
+  try {
+    const response = await fetch(modelUrl, {
+      headers: { 
+        Authorization: `Bearer ${hfToken}`,
+        "Content-Type": "application/json"
+      },
+      method: "POST",
+      body: JSON.stringify({
+        inputs: prompt,
+        parameters: { max_new_tokens: 250, temperature: 0.7 }
+      }),
+    });
+
+    const result = await response.json();
+    let rep = "";
+
+    if (Array.isArray(result) && result[0].generated_text) {
+        // Очищаем ответ от системных тегов, если они вылезли
+        rep = result[0].generated_text.split('[/INST]').pop().trim();
+    } else {
+        rep = "Каусар задумалась... Попробуй еще раз через минуту.";
+    }
+
+    hideDots();
+    hist.push({ role: 'assistant', content: rep });
+    addBot(rep);
+  } catch (e) {
+    console.error(e);
+    hideDots();
+    addBot("Связь с сервером Каусар прервалась. Проверь токен или интернет.");
+  }
+  
+  sb.disabled = false;
+}
+
+// --- Стандартные функции UI ---
+function addBot(t){
+  const c=document.getElementById('chat');
+  const w=document.createElement('div');w.className='mw bot';
+  const av=document.createElement('div');av.className='mav';av.textContent='КА';
+  const m=document.createElement('div');m.className='msg bot';m.textContent=t;
+  w.appendChild(av);w.appendChild(m);c.appendChild(w);c.scrollTop=c.scrollHeight;
+}
+function addUser(t){
+  const c=document.getElementById('chat');
+  const w=document.createElement('div');w.className='mw usr';
+  const av=document.createElement('div');av.className='mav';av.style.background='#1D9E75';av.style.color='#fff';av.textContent='Вы';
+  const m=document.createElement('div');m.className='msg usr';m.textContent=t;
+  w.appendChild(av);w.appendChild(m);c.appendChild(w);c.scrollTop=c.scrollHeight;
+}
+function showDots(){
+  const c=document.getElementById('chat');
+  const w=document.createElement('div');w.className='mw bot';w.id='tw';
+  const av=document.createElement('div');av.className='mav';av.textContent='КА';
+  const t=document.createElement('div');t.className='typing';t.innerHTML='<span></span><span></span><span></span>';
+  w.appendChild(av);w.appendChild(t);c.appendChild(w);c.scrollTop=c.scrollHeight;
+}
+function hideDots(){const t=document.getElementById('tw');if(t)t.remove();}
+function send(){
+  const i=document.getElementById('inp');
+  const t=i.value.trim();if(!t)return;
+  addUser(t);i.value='';ask(t);
+}
+function qa(t){addUser(t);ask(t);}
+</script>
+</body>
+</html>
